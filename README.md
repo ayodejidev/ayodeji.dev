@@ -148,7 +148,7 @@ fails the build rather than producing a broken featured link. Templates include
 appearances; its folder name alone does not opt an item into the curated set.
 Existing appearances have explicit flags to preserve their placement.
 
-The homepage has an independent, ordered **What I’ve been working on** list. Edit
+The homepage has an independent, ordered **Featured** list. Edit
 `selectedWork` in `src/content/pages/home.md` using existing canonical content
 paths. The build rejects missing or unpublished entries. Selected talks are
 excluded from the homepage's later talk list; `/speaking` still lists all talks.
@@ -172,5 +172,5 @@ inactive or placeholder button. Social destinations use `src/data/site.ts`.
 Speaking invitations link to `/connect#speaking-inquiries`, separate from coffee
 chats, under “Invite me to speak”. Inquiries currently use the existing public LinkedIn profile; no public
 email address has been supplied. Add an email option only after choosing an
-address intended for publication. Speaking's “Watch a talk” reuses the recording
-on the public `innersource-by-design` entry.
+address intended for publication. Available recordings remain linked from their
+individual talk cards and pages.

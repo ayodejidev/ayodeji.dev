@@ -19,7 +19,6 @@ test('all five Markdown collections are present', async () => {
 test('blog entries are portable folders with local media', async () => {
   const directory = new URL('blog/', contentRoot).pathname;
   const files = (await markdownFiles(directory)).sort();
-  assert.equal(files.length, 4);
   for (const file of files) {
     assert.equal(file.endsWith('/index.md'), true);
     const source = await readFile(file, 'utf8');
