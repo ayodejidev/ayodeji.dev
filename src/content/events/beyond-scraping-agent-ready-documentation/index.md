@@ -4,9 +4,12 @@ description: "What I learned from millions of requests to Adyen’s docs, and ho
 date: 2026-10-23T17:10:00-07:00
 location: "San Jose, California, United States"
 event: "AGNTCon + MCPCon North America 2026"
+cover: "./cover.jpg"
+coverAlt: "Ayodeji presenting Beyond Scraping at AGNTCon + MCPCon North America 2026."
 tags: ["agentic-ai", "mcp", "ai-agents", "documentation", "developer-experience"]
 aliases: []
 related: ["/speaking/open-source-and-the-new-ai-stack"]
+featured: true
 draft: false
 eventUrl: "https://events.linuxfoundation.org/agntcon-mcpcon-north-america/program/schedule/?id=1257542"
 ---

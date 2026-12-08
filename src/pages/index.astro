@@ -42,7 +42,7 @@ const personJsonLd = {
       <figure class="home-portrait"><img src="/profile.jpg" width="879" height="879" alt="Portrait of Ayodeji Ogundare" /></figure>
     </section>
     {selected.length > 0 && <section class="home-section shell" aria-labelledby="selected-work-title">
-      <div class="home-section-heading"><h2 id="selected-work-title">What I’ve been working on</h2><a href="/featured">More from me →</a></div>
+      <div class="home-section-heading"><h2 id="selected-work-title">Featured</h2></div>
       <div class="home-selected-work">{selected.map((item) => <FeaturedContentCard item={item} />)}</div>
     </section>}
     {latest.length > 0 && <section class="home-section shell" aria-labelledby="writing-title">

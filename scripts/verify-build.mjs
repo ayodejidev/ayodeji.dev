@@ -67,7 +67,9 @@ for (const file of htmlFiles) {
 }
 const feed = JSON.parse(await readFile(new URL('feed.json', dist), 'utf8'));
 const index = JSON.parse(await readFile(new URL('content-index.json', dist), 'utf8'));
-assert.equal(feed.items.length, 4);
+const articles = index.records.filter((record) => record.type === 'article');
+assert.equal(feed.items.length, articles.length, 'Feed must include every public article');
+assert.deepEqual(new Set(feed.items.map((item) => item.url)), new Set(articles.map((record) => new URL(record.url, 'https://ayodeji.dev').href)), 'Feed and discovery index must contain the same public articles');
 assert.equal(index.schemaVersion, 2);
 assert(index.records.length >= 9);
 assert(index.records.every((record) => Array.isArray(record.topics) && Array.isArray(record.related)));

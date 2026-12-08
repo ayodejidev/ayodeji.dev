@@ -55,6 +55,18 @@
 .home-work:last-child:nth-child(odd) { grid-column: 1/-1; max-width: var(--reading); }
 .homepage :is(h1,h2,h3) { overflow-wrap: anywhere; }
 .homepage [id] { scroll-margin-top: 100px; }
+/* Share row heights across each pair, including when titles wrap differently. */
+@media (min-width: 680px) {
+  .home-selected-work { row-gap: var(--space-4); }
+  .home-selected-work .home-feature { grid-row: span 6; grid-template-rows: subgrid; row-gap: var(--space-4); align-items: start; }
+  .home-selected-work .home-feature-copy { display: contents; }
+  .home-selected-work .home-feature-media { grid-row: 1; margin-bottom: var(--space-4); }
+  .home-selected-work .home-feature-copy > .meta { grid-row: 2; margin: 0; }
+  .home-selected-work .home-feature-copy > h3 { grid-row: 3; margin: 0; }
+  .home-selected-work .home-feature-copy > p:not(.meta) { grid-row: 4; margin: 0; }
+  .home-selected-work .home-topics { grid-row: 5; margin: 0; }
+  .home-selected-work .home-text-link { grid-row: 6; align-self: start; justify-self: start; }
+}
 @media (max-width: 899px) {
   .home-intro { grid-template-columns: minmax(0, 1fr) 160px; gap: var(--space-8); }
   .home-portrait img { width: 160px; }

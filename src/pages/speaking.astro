@@ -6,7 +6,6 @@ import { eventTiming, getEvents, getPage } from '../lib/content';
 
 const page = await getPage('speaking');
 const events = await getEvents();
-const recording = events.find((event) => event.id === 'innersource-by-design' && event.data.videoUrl)?.data.videoUrl;
 const now = new Date();
 const upcoming = events
   .filter((event) => eventTiming(event.data.date, now) === 'upcoming')
@@ -17,7 +16,6 @@ const past = events.filter((event) => eventTiming(event.data.date, now) === 'pas
   <PageHeader {...page.data} />
   <div class="shell content-page">
     <div class="link-row">
-      {recording && <a class="button" href={recording}>Watch a talk ↗</a>}
       <a class="button secondary" href="/connect#speaking-inquiries">Invite me to speak →</a>
     </div>
   </div>

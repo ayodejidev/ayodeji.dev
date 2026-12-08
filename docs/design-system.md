@@ -95,7 +95,7 @@ Retain useful media on mobile; reduce its size or stack it above the title.
 ### Header and navigation
 
 Use a 64px minimum header height with a bottom rule. The identity is `ayodeji.dev`.
-Keep Writing, Speaking, and Featured as the primary navigation; the identity
+Keep Writing, Speaking, and Connect as the primary navigation; the identity
 links home. Use clear 22px search and theme icons, with a visible Search label
 when space allows. Projects may
 remain a homepage section until a dedicated route exists. Mark the current page
@@ -113,10 +113,14 @@ Give the image useful alt text; retain the source image's natural colour.
 
 ### Featured content
 
-The homepage's “What I’ve been working on” section uses ordered canonical paths in `selectedWork` on
+The homepage's “Featured” section uses ordered canonical paths in `selectedWork` on
 `src/content/pages/home.md`. Resolve those paths through public-content helpers;
 fail the build for missing or unpublished selections. Use two ruled columns on
 desktop and one on mobile. Do not repeat selected talks in the homepage talk list.
+Across each desktop pair, share rows for covers, metadata, titles, descriptions,
+topics, and action links. Let the tallest content set each row's height so titles,
+descriptions, and actions align without truncation or fixed text heights. On mobile,
+each card returns to its natural stacked layout.
 
 The Featured archive shows public entries explicitly marked `featured: true` across writing, talks,
 projects, appearances, and routed pages. Use a 16:9 cover beside the title, description,
@@ -198,7 +202,7 @@ free of a duplicate newsletter block. No embedded subscription form is needed.
 - **Home:** two-sentence introduction → selected work → latest writing → upcoming/recent
   talks → footer (including newsletter). Omit empty groups.
 - **Blog:** title and short introduction → topic navigation → article index → footer.
-- **Speaking:** short description → Watch a talk and Invite me to speak → upcoming talks in ascending date order → past talks
+- **Speaking:** short description → Invite me to speak → upcoming talks in ascending date order → past talks
   in descending date order → footer.
 - **Connect:** introduction → dedicated speaking inquiries with async contact →
   separate coffee chat booking, alongside social channels → footer.
