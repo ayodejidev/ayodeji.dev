@@ -10,6 +10,6 @@ const posts = await getBlogPosts();
 ---
 <BaseLayout title={page.data.title} description={page.data.description}>
   <PageHeader {...page.data} />
-  <div class="shell content-page"><Content /></div>
+  {page.body?.trim() && <div class="shell content-page"><Content /></div>}
   <WritingList posts={posts} />
 </BaseLayout>

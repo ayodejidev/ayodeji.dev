@@ -1,4 +1,4 @@
-import { getBlogPosts, getEvents, getPage, getFeaturedContent, getContentRecords, getTopics, slugFor } from '../../lib/content';
+import { getBlogPosts, getEvents, getPage, getFeaturedContent, getSelectedWork, getContentRecords, getTopics, slugFor } from '../../lib/content';
 import { writingMarkdown } from '../../lib/writing-markdown.mjs';
 import { getTalkResources } from '../../lib/talk-resources.mjs';
 import { site } from '../../data/site';
@@ -6,18 +6,19 @@ import { site } from '../../data/site';
 type Document = { path: string; title: string; description: string; body: string; complete?: boolean };
 
 export async function getStaticPaths() {
-  const [posts, events, records, topics, home, about, blogPage, speakingPage, featuredPage, featuredItems, connectPage] = await Promise.all([
+  const [posts, events, records, topics, home, blogPage, speakingPage, featuredPage, featuredItems, selectedWork, connectPage] = await Promise.all([
     getBlogPosts(), getEvents(), getContentRecords(), getTopics(),
-    getPage('home'), getPage('about'), getPage('blog'), getPage('speaking'), getPage('featured'), getFeaturedContent(), getPage('connect'),
+    getPage('home'), getPage('blog'), getPage('speaking'), getPage('featured'), getFeaturedContent(), getSelectedWork(), getPage('connect'),
   ]);
+  const recording = events.find((event) => event.id === 'innersource-by-design' && event.data.videoUrl)?.data.videoUrl;
   const list = (items: typeof records) => items.map((item) => `- [${item.title}](${item.url}): ${item.description}`).join('\n');
   const documents: Document[] = [
-    { path: 'index', title: home.data.title, description: home.data.description, body: `${about.body ?? ''}${featuredItems.length ? '\n\n## Featured\n\n' + featuredItems.map((item) => `- [${item.title}](${item.url}): ${item.description}`).join('\n') : ''}\n\n## Writing\n\n${list(records.filter((item) => item.type === 'article'))}\n\n## Speaking\n\n${list(records.filter((item) => item.type === 'event'))}\n\n[Subscribe](${site.social.substack})` },
-    { path: 'connect', title: connectPage.data.title, description: connectPage.data.description, body: `${connectPage.body ?? ''}\n\n## Coffee chat\n\n${connectPage.data.coffeeChatUrl ? `[Coffee chat](${connectPage.data.coffeeChatUrl})` : 'Coffee chat: booking link coming soon.'}\n\n## Find me online\n\n${Object.entries(site.social).map(([label, url]) => `- [${label}](${url})`).join('\n')}` },
+    { path: 'index', title: home.data.title, description: home.data.description, body: `${home.body ?? ''}${selectedWork.length ? '\n\n## What I’ve been working on\n\n' + selectedWork.map((item) => `- [${item.title}](${item.url}): ${item.description}`).join('\n') : ''}\n\n[More from me](/featured)\n\n## Writing\n\n${list(records.filter((item) => item.type === 'article'))}\n\n## Talks\n\n${list(records.filter((item) => item.type === 'event' && !selectedWork.some((selected) => selected.url === item.url)))}\n\n[All talks](/speaking)\n\n[Subscribe on Substack](${site.social.substack})` },
+    { path: 'connect', title: connectPage.data.title, description: connectPage.data.description, body: `${connectPage.body ?? ''}\n\n## Invite me to speak\n\nWant me to speak at your event? Tell me a little about it, when it’s happening, and who’ll be there.\n\n[Message me on LinkedIn](${site.social.linkedin})\n\n## Book a coffee chat\n\nLet’s talk about developer tools, open source, or something you’re working on.\n\n${connectPage.data.coffeeChatUrl ? `[Book a coffee chat](${connectPage.data.coffeeChatUrl})` : 'Booking link coming soon'}\n\n## Find me online\n\n${Object.entries(site.social).map(([label, url]) => `- [${label}](${url})`).join('\n')}` },
     { path: 'blog', title: blogPage.data.title, description: blogPage.data.description, body: `${blogPage.body ?? ''}\n\n${list(records.filter((item) => item.type === 'article'))}` },
-    { path: 'guides', title: 'Technical guides', description: 'Practical walkthroughs with prerequisites and copyable Markdown.', body: list(records.filter((item) => item.writingKind === 'guide')) },
-    { path: 'blog/articles', title: 'Articles', description: 'Reflections and field reports.', body: list(records.filter((item) => item.writingKind === 'article')) },
-    { path: 'speaking', title: speakingPage.data.title, description: speakingPage.data.description, body: `${speakingPage.body ?? ''}\n\n[Invite me to speak](/connect)\n\n${list(records.filter((item) => item.type === 'event'))}` },
+    { path: 'guides', title: 'Technical guides', description: 'Step-by-step guides, with examples you can try as you go.', body: list(records.filter((item) => item.writingKind === 'guide')) },
+    { path: 'blog/articles', title: 'Articles', description: 'Things I’ve learned from building software and spending time in developer communities.', body: list(records.filter((item) => item.writingKind === 'article')) },
+    { path: 'speaking', title: speakingPage.data.title, description: speakingPage.data.description, body: `${recording ? `[Watch a talk](${recording})\n\n` : ''}[Invite me to speak](/connect#speaking-inquiries)\n\n${list(records.filter((item) => item.type === 'event'))}` },
     { path: 'featured', title: featuredPage.data.title, description: featuredPage.data.description, body: `${featuredPage.body ?? ''}\n\n${featuredItems.map((item) => `- [${item.title}](${item.url}): ${item.description}`).join('\n')}` },
     ...posts.map((entry) => ({ path: `blog/${slugFor(entry)}`, title: entry.data.title, description: entry.data.description,
       body: writingMarkdown({ title: entry.data.title, description: entry.data.description, author: entry.data.author,

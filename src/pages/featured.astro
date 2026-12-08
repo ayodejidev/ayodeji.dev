@@ -7,6 +7,6 @@ import { getFeaturedContent, getPage } from '../lib/content';
 const page = await getPage('featured'); const { Content } = await render(page); const items = await getFeaturedContent();
 ---
 <BaseLayout title={page.data.title} description={page.data.description}>
-  <PageHeader {...page.data} /><div class="shell content-page"><Content /></div>
-  <section class="section shell">{items.length > 0 ? <div class="featured-content-list">{items.map((item) => <FeaturedContentCard item={item} />)}</div> : <p class="empty-state">No featured content right now. Explore <a href="/blog">all writing</a> or <a href="/speaking">talks</a>.</p>}</section>
+  <PageHeader {...page.data} />{page.body?.trim() && <div class="shell content-page"><Content /></div>}
+  <section class="section shell">{items.length > 0 ? <div class="featured-content-list">{items.map((item) => <FeaturedContentCard item={item} />)}</div> : <p class="empty-state">Nothing here yet. You can still <a href="/blog">read my writing</a> or <a href="/speaking">watch a talk</a>.</p>}</section>
 </BaseLayout>

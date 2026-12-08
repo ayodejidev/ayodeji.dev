@@ -1,6 +1,6 @@
 ---
 title: "Stop Rebuilding the Same Thing: Scaling Internal Collaboration with Open Source Operating Models"
-description: "A practical framework for reducing duplicated internal work through maintainership, contribution flows, governance, and measurable developer experience."
+description: "How teams can share code and avoid rebuilding the same things, using Bento at Adyen as an example."
 date: 2026-09-10T14:20:00+02:00
 location: "Utrecht, Netherlands"
 event: "PGDay Lowlands 2026"

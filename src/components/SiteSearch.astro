@@ -10,7 +10,7 @@
     <span class="visually-hidden">Search articles, talks, projects, and featured work</span>
     <input id="site-search-input" type="search" placeholder="Search articles, talks, projects…" autocomplete="off" />
   </label>
-  <p class="search-status" data-search-status aria-live="polite">Start typing to search all public content.</p>
+  <p class="search-status" data-search-status aria-live="polite">Search articles, talks, and projects.</p>
   <div class="search-results" data-search-results></div>
 </dialog>
 
@@ -31,7 +31,7 @@
     const load = () => {
       if (loading) return loading;
       loadState = 'loading';
-      status.textContent = 'Loading public content…';
+      status.textContent = 'Loading…';
       loading = fetch('/content-index.json')
         .then((response) => {
           if (!response.ok) throw new Error('Search index unavailable');
@@ -46,11 +46,11 @@
       const query = input.value.trim().toLowerCase();
       results.replaceChildren();
       if (loadState !== 'ready') {
-        status.textContent = loadState === 'failed' ? 'Search is temporarily unavailable. Close and reopen search to try again.' : 'Loading public content…';
+        status.textContent = loadState === 'failed' ? 'Search isn’t loading right now. Close it and open it again to try once more.' : 'Loading…';
         return;
       }
       if (!query) {
-        status.textContent = 'Start typing to search all public content.';
+        status.textContent = 'Search articles, talks, and projects.';
         return;
       }
       const terms = query.split(/\s+/u);
@@ -62,7 +62,7 @@
         return { record, score };
       }).filter(({ score }) => score > 0).sort((left, right) => right.score - left.score || left.record.title.localeCompare(right.record.title)).slice(0, 10);
 
-      status.textContent = `${ranked.length} ${ranked.length === 1 ? 'result' : 'results'} found.`;
+      status.textContent = ranked.length ? `${ranked.length} ${ranked.length === 1 ? 'result' : 'results'} found.` : 'No results. Try a different word or phrase.';
       for (const { record } of ranked) {
         const link = document.createElement('a');
         link.className = 'search-result';
@@ -79,18 +79,26 @@
       }
     };
 
-    const open = async () => {
+    const open = async (trigger = document.activeElement) => {
       if (dialog.open) return;
-      opener = document.activeElement;
+      opener = trigger;
+      const sourceId = trigger instanceof HTMLElement ? trigger.dataset.searchQueryFrom : undefined;
+      const source = sourceId ? document.getElementById(sourceId) : undefined;
+      if (source instanceof HTMLInputElement) input.value = source.value;
       dialog.showModal();
       input.focus();
+      results.replaceChildren();
       await load();
       if (dialog.open) render();
     };
     dialog.addEventListener('close', () => {
       if (opener instanceof HTMLElement) opener.focus();
     });
-    document.querySelectorAll('[data-search-open]').forEach((button) => button.addEventListener('click', open));
+    // Delegation also reaches collection controls rendered after the header script.
+    document.addEventListener('click', (event) => {
+      const trigger = event.target instanceof Element ? event.target.closest('[data-search-open]') : null;
+      if (trigger instanceof HTMLElement) open(trigger);
+    });
     dialog.querySelector('[data-search-close]')?.addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
     input.addEventListener('input', render);

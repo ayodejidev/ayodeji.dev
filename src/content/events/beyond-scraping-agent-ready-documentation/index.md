@@ -1,6 +1,6 @@
 ---
 title: "Beyond Scraping: Building Agent-Ready Documentation Layers for MCP and AI Agents"
-description: "How to turn human-first documentation into structured Markdown infrastructure that gives AI agents useful context with less traversal overhead."
+description: "What I learned from millions of requests to Adyen’s docs, and how we made them easier for AI agents to use."
 date: 2026-10-23T17:10:00-07:00
 location: "San Jose, California, United States"
 event: "AGNTCon + MCPCon North America 2026"

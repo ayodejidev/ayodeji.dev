@@ -1,7 +1,4 @@
 ---
 title: "Writing"
-description: "Notes and field reports on APIs, developer relations, open source, and developer experience."
-eyebrow: "Writing"
+description: "I write about things I’m building, things I’m learning, and conversations that stay with me after a conference."
 ---
-
-Long-form notes from the work: conference reflections, practical API tutorials, developer experience, and community building.

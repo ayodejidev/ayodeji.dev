@@ -126,8 +126,8 @@ export interface FeaturedContent extends Omit<ContentRecord, 'type'> {
   imageAlt?: string;
 }
 
-/** Feature public content across collections, without changing its canonical URL. */
-export async function getFeaturedContent(): Promise<FeaturedContent[]> {
+/** Prepare public content for curated cards without changing canonical URLs. */
+async function getContentCards(): Promise<FeaturedContent[]> {
   const [records, blog, events, appearances, pages] = await Promise.all([
     getContentRecords(), getBlogPosts(), getEvents(), getFeatured(), getPublicEntries('pages'),
   ]);
@@ -145,5 +145,20 @@ export async function getFeaturedContent(): Promise<FeaturedContent[]> {
       return { type: 'page', id: entry.id, title: entry.data.title, description: entry.data.description, excerpt: excerpt(entry.body), url, tags: [], related: [], featured: true };
     }),
   ];
-  return selectFeatured(candidates);
+  return candidates;
+}
+
+/** The featured archive preserves all explicitly featured public entries. */
+export async function getFeaturedContent(): Promise<FeaturedContent[]> {
+  return selectFeatured(await getContentCards());
+}
+
+/** Resolve the homepage's ordered Markdown selection against public content only. */
+export async function getSelectedWork(): Promise<FeaturedContent[]> {
+  const [page, cards] = await Promise.all([getPage('home'), getContentCards()]);
+  return page.data.selectedWork.map((url) => {
+    const item = cards.find((card) => card.url === url);
+    if (!item) throw new Error(`Selected work "${url}" needs an existing public content page.`);
+    return item;
+  });
 }

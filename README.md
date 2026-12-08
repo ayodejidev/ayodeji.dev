@@ -135,7 +135,7 @@ Set this frontmatter flag on an article, guide, talk, project, or appearance:
 featured: true
 ```
 
-The item appears in the homepage's Featured section and on `/featured`, using its
+The item appears in the Featured archive at `/featured`, using its
 existing URL and cover image when available. Missing flags default to false;
 change to `featured: false` to remove an item. There is no automatic latest-post
 fallback. Multiple selections appear newest first, with stable type/ID ordering
@@ -147,6 +147,12 @@ fails the build rather than producing a broken featured link. Templates include
 `featured: false`. The `src/content/featured` folder still holds external
 appearances; its folder name alone does not opt an item into the curated set.
 Existing appearances have explicit flags to preserve their placement.
+
+The homepage has an independent, ordered **What I’ve been working on** list. Edit
+`selectedWork` in `src/content/pages/home.md` using existing canonical content
+paths. The build rejects missing or unpublished entries. Selected talks are
+excluded from the homepage's later talk list; `/speaking` still lists all talks.
+The home Markdown body supplies the short hero introduction.
 
 Raw Markdown includes the flag, and `content-index.json` keeps schema version 2
 with an additive optional `featured` property on its existing record types.
@@ -162,3 +168,9 @@ coffeeChatUrl: "https://calendar.google.com/your-booking-link"
 
 If the URL is omitted, the page says “Booking link coming soon” and has no
 inactive or placeholder button. Social destinations use `src/data/site.ts`.
+
+Speaking invitations link to `/connect#speaking-inquiries`, separate from coffee
+chats, under “Invite me to speak”. Inquiries currently use the existing public LinkedIn profile; no public
+email address has been supplied. Add an email option only after choosing an
+address intended for publication. Speaking's “Watch a talk” reuses the recording
+on the public `innersource-by-design` entry.

@@ -95,7 +95,9 @@ Retain useful media on mobile; reduce its size or stack it above the title.
 ### Header and navigation
 
 Use a 64px minimum header height with a bottom rule. The identity is `ayodeji.dev`.
-Keep Home, Blog, Speaking, and Featured as the primary navigation. Projects may
+Keep Writing, Speaking, and Featured as the primary navigation; the identity
+links home. Use clear 22px search and theme icons, with a visible Search label
+when space allows. Projects may
 remain a homepage section until a dedicated route exists. Mark the current page
 with `aria-current="page"`, darker text, and an underline. Below 900px use the
 existing native disclosure menu. Search and theme controls have 44px targets and
@@ -111,12 +113,18 @@ Give the image useful alt text; retain the source image's natural colour.
 
 ### Featured content
 
-Show public entries explicitly marked `featured: true` across writing, talks,
+The homepage's “What I’ve been working on” section uses ordered canonical paths in `selectedWork` on
+`src/content/pages/home.md`. Resolve those paths through public-content helpers;
+fail the build for missing or unpublished selections. Use two ruled columns on
+desktop and one on mobile. Do not repeat selected talks in the homepage talk list.
+
+The Featured archive shows public entries explicitly marked `featured: true` across writing, talks,
 projects, appearances, and routed pages. Use a 16:9 cover beside the title, description,
 and publication metadata. Stack the cover above the copy below 680px. Keep text
 outside the image. If the entry has no cover, give the title the space instead.
-Order by date descending, then stable type/ID. Omit an empty selection; do not
-automatically feature the latest article. Use the same selection on `/featured`.
+Order the archive by date descending, then stable type/ID. Omit an empty selection;
+do not automatically feature the latest article. The archive is independent of
+the homepage selection, so older work remains available.
 
 ### Content index row
 
@@ -158,7 +166,9 @@ human-readable labels. Filtering must provide an empty state and a clear reset.
 ### Search dialog
 
 Retain the native `<dialog>` and existing dependency-free index search. Width:
-620px maximum with 16px viewport clearance. Include a labelled input, close action,
+620px maximum with 16px viewport clearance. Writing search remains scoped to its
+collection; its empty state opens global search with the current query and returns
+focus to that trigger on close. Include a labelled input, close action,
 live result count, content type, title, and description. Specify loading, results,
 empty, and unavailable states. Keep the unavailable message visible if loading fails.
 Escape closes the dialog; restore focus to the invoking control. Arrow navigation
@@ -167,7 +177,8 @@ and the shortcut supplement Tab navigation. Fetch only the public content index.
 ### Article body
 
 Use the 680px reading column with 18px text and 1.75 leading. Place the table of
-contents beside it at 900px and above, otherwise in a disclosure before the body.
+contents beside it above 900px, otherwise in a disclosure before the body. Keep
+contents before Markdown export controls in DOM and mobile reading order.
 Underline links; use muted captions beneath figures; preserve code whitespace.
 Code blocks have a charcoal background, horizontal overflow, and a labelled copy
 button with success/failure feedback. Tables use header cells and local overflow.
@@ -184,16 +195,25 @@ free of a duplicate newsletter block. No embedded subscription form is needed.
 
 ## Page compositions
 
-- **Home:** introduction → featured content → latest writing → upcoming/recent
+- **Home:** two-sentence introduction → selected work → latest writing → upcoming/recent
   talks → footer (including newsletter). Omit empty groups.
 - **Blog:** title and short introduction → topic navigation → article index → footer.
-- **Speaking:** introduction → upcoming talks in ascending date order → past talks
+- **Speaking:** short description → Watch a talk and Invite me to speak → upcoming talks in ascending date order → past talks
   in descending date order → footer.
+- **Connect:** introduction → dedicated speaking inquiries with async contact →
+  separate coffee chat booking, alongside social channels → footer.
 - **Featured:** introduction → interviews, community work, and appearances → footer.
 - **Article/talk:** title and metadata → optional cover → body and contents → source
   links and related work → footer.
 
 ## Interaction and accessibility acceptance
+
+Write page copy in the first person, using everyday words and concrete examples.
+Keep introductions brief and avoid repeating them beneath page descriptions.
+Use direct actions such as “Read my writing”, “Watch a talk”, and “Message me on
+LinkedIn”. Keep official article and talk titles, technical terms, and useful
+functional labels such as “Copy as Markdown”. The visual field-notes aesthetic
+does not require formal portfolio language or slogans in every section.
 
 - Use native landmarks, one h1 per page, sequential headings, and the skip link.
 - Text should meet 4.5:1 contrast; meaningful control boundaries and focus indicators

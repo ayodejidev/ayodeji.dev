@@ -7,6 +7,17 @@
 :root[data-design='field-notes'] .desktop-nav { font-family: var(--mono); }
 :root[data-design='field-notes'] .icon-button,
 :root[data-design='field-notes'] .mobile-menu summary { width: var(--target); height: var(--target); border-radius: var(--radius); }
+.header-actions .icon-button { color: var(--text); flex-shrink: 0; }
+.header-actions .icon-button svg { display: block; }
+:root[data-design='field-notes'] .search-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); width: auto; padding-inline: var(--space-3); font-size: var(--type-small); }
+.theme-icon-moon { display: none !important; }
+:root[data-theme='dark'] .theme-icon-sun { display: none !important; }
+:root[data-theme='dark'] .theme-icon-moon { display: block !important; }
+@media (max-width: 679px) {
+  .search-button-label { display: none; }
+  :root[data-design='field-notes'] .search-button { width: var(--target); padding: 0; }
+  .header-inner { gap: var(--space-2); }
+}
 :root[data-design='field-notes'] .search-field input { border-color: var(--control-border); }
 :root[data-design='field-notes'] :focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: var(--focus-offset); }
 :root[data-design='field-notes'] .shell { width: min(calc(100% - 2 * var(--gutter)), var(--shell)); }
@@ -97,6 +108,12 @@ h2, .section-heading h2 { font-size: var(--type-section); font-weight: 600; }
 .markdown-source textarea { width: 100%; max-width: 100%; padding: var(--space-4); resize: vertical; border: 1px solid var(--control-border); background: var(--surface); color: var(--text); font: var(--type-small)/1.6 var(--mono); }
 .writing-actions [role='status'] { flex-basis: 100%; margin: 0; }
 .writing-actions [role='status']:empty { display: none; }
+.article-reading { grid-column: 1; grid-row: 1; min-width: 0; }
+.article-reading > .writing-actions { margin-top: 0; margin-bottom: var(--space-6); }
+.toc-mobile summary { min-height: var(--target); display: list-item; align-content: center; }
+@media (max-width: 900px) {
+  .article-grid:has(.toc-mobile) .article-reading { grid-row: 2; }
+}
 .article-toc a { padding-left: 1rem; position: relative; }
 .article-toc a::before { content: '└'; position: absolute; left: 0; color: var(--control-border); }
 .article-toc a[aria-current='location'] { color: var(--brand); font-weight: 700; text-decoration: underline; text-underline-offset: .3em; }

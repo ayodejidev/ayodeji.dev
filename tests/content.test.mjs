@@ -40,6 +40,15 @@ test('content rules reject unsafe editorial states', () => {
   assert(validateMetadata('events', { title: 'Title', description: 'Description', tags: [] }).some((error) => error.includes('draft')));
 });
 
+test('homepage selections accept unique site paths and reject malformed paths', () => {
+  const page = { title: 'Home', description: 'Introduction' };
+  assert.deepEqual(validateMetadata('pages', page), []);
+  assert.deepEqual(validateMetadata('pages', { ...page, selectedWork: ['/speaking/one', '/blog/two'] }), []);
+  for (const selectedWork of ['/speaking/one', ['https://example.com'], ['//example.com'], ['/Invalid Path'], ['/speaking/one', '/speaking/one']]) {
+    assert(validateMetadata('pages', { ...page, selectedWork }).some((error) => error.startsWith('selectedWork')), JSON.stringify(selectedWork));
+  }
+});
+
 test('active site has no standalone About page or legacy runtime dependency', async () => {
   await assert.rejects(access(new URL('src/pages/about.astro', root)));
   const [navigation, indexPage, llms, packageSource, netlifyConfig] = await Promise.all([
