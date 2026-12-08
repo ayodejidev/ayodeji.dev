@@ -55,12 +55,14 @@ const jsonLd = {
       {post.data.readingMinutes && <div><dt>Reading time</dt><dd>{post.data.readingMinutes} min</dd></div>}
     </dl>
     <div class="tag-row">{post.data.tags.map((tag) => <a href={`/topics/${tag}`}>#{topicLabel(tag)}</a>)}</div>
-    <CopyMarkdown source={markdown} />
   </header>
   {post.data.cover && <figure class="article-cover"><Image src={post.data.cover} alt={post.data.coverAlt ?? ''} widths={[768, 1120, 1600]} sizes="(max-width: 1120px) 100vw, 1120px" /></figure>}
   <div class="article-grid shell">
     <ArticleEnhancements readingProgress headings={guideHeadings} />
+    <div class="article-reading">
+    <CopyMarkdown source={markdown} />
     <article class:list={['prose', { 'guide-prose': post.data.kind === 'guide' }]} data-longform>{post.data.kind === 'guide' && <GuideTools post={post} />}<Content />{post.data.kind === 'guide' && <GuideFAQ items={post.data.guide?.faq ?? []} />}</article>
+    </div>
   </div>
   <RelatedContent records={related} />
 </BaseLayout>

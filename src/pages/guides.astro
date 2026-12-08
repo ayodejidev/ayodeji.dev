@@ -5,7 +5,7 @@ import WritingList from '../components/WritingList.astro';
 import { getBlogPosts } from '../lib/content';
 const posts = await getBlogPosts();
 ---
-<BaseLayout title="Technical guides" description="Practical, longer-form guides with prerequisites, explanations, and copyable Markdown.">
-  <PageHeader title="Technical guides" description="Learn by building. Practical walkthroughs, deeper explanations, and Markdown you can take with you." eyebrow="Writing / Guides" />
+<BaseLayout title="Technical guides" description="Step-by-step guides, with examples you can try as you go.">
+  <PageHeader title="Technical guides" description="Step-by-step guides, with examples you can try as you go." eyebrow="Writing / Guides" />
   <WritingList posts={posts} selected="guide" />
 </BaseLayout>

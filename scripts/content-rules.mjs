@@ -47,7 +47,7 @@ export function validateMetadata(collection, data) {
     }
   }
 
-  for (const field of ['aliases', 'related']) {
+  for (const field of ['aliases', 'related', ...(collection === 'pages' ? ['selectedWork'] : [])]) {
     if (data[field] === undefined) continue;
     if (!Array.isArray(data[field]) || data[field].some((value) => typeof value !== 'string' || !sitePathPattern.test(value))) errors.push(`${field} must contain site-relative paths`);
     else if (new Set(data[field]).size !== data[field].length) errors.push(`${field} must be unique`);

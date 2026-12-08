@@ -1,13 +1,12 @@
 ---
-import { render } from 'astro:content';
 import EventCard from '../components/EventCard.astro';
 import PageHeader from '../components/PageHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { eventTiming, getEvents, getPage } from '../lib/content';
 
 const page = await getPage('speaking');
-const { Content } = await render(page);
 const events = await getEvents();
+const recording = events.find((event) => event.id === 'innersource-by-design' && event.data.videoUrl)?.data.videoUrl;
 const now = new Date();
 const upcoming = events
   .filter((event) => eventTiming(event.data.date, now) === 'upcoming')
@@ -17,8 +16,10 @@ const past = events.filter((event) => eventTiming(event.data.date, now) === 'pas
 <BaseLayout title={page.data.title} description={page.data.description}>
   <PageHeader {...page.data} />
   <div class="shell content-page">
-    <Content />
-    <div class="link-row"><a class="button" href="/connect">Invite me to speak →</a></div>
+    <div class="link-row">
+      {recording && <a class="button" href={recording}>Watch a talk ↗</a>}
+      <a class="button secondary" href="/connect#speaking-inquiries">Invite me to speak →</a>
+    </div>
   </div>
   <div class="speaking-groups shell">
     <section class="section" aria-labelledby="upcoming-talks" data-event-group="upcoming" hidden={upcoming.length === 0}><div class="section-heading"><h2 id="upcoming-talks">Upcoming talks</h2></div><div class="card-list">{upcoming.map((event) => <EventCard event={event} timing="upcoming" showImage={false} />)}</div></section>

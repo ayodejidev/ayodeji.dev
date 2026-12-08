@@ -12,11 +12,14 @@ const categories = [
 ---
 <section class="section shell" data-writing-list>
   <nav class="writing-categories" aria-label="Writing categories">{categories.map((category) => <a href={category.href} aria-current={category.id === selected ? 'page' : undefined}>{category.label} <span class="meta">{category.count}</span></a>)}</nav>
-  <label for="writing-filter" class="eyebrow">Search this collection</label>
-  <input id="writing-filter" class="filter" type="search" placeholder="Search titles, descriptions, and topics" autocomplete="off" />
-  <p class="meta" data-writing-count aria-live="polite">{visible.length} {visible.length === 1 ? 'entry' : 'entries'}</p>
+  <label for="writing-filter" class="eyebrow">Search my writing</label>
+  <input id="writing-filter" class="filter" type="search" placeholder="Search articles and guides" autocomplete="off" />
+  <p class="meta" data-writing-count aria-live="polite">{visible.length} {visible.length === 1 ? 'post' : 'posts'}</p>
   <div class="card-list">{visible.map((post) => <ArticleCard post={post} horizontal />)}</div>
-  <p class="empty-state" data-empty hidden={visible.length !== 0}>No writing matches this selection.</p>
+  <div class="empty-state" data-empty hidden={visible.length !== 0}>
+    <p>No posts found. Try another search, or search the whole site.</p>
+    <button class="button secondary" type="button" data-search-open data-search-query-from="writing-filter">Search the whole site →</button>
+  </div>
 </section>
 <script is:inline>
   (() => {
@@ -32,7 +35,7 @@ const categories = [
         if (!card.hidden) count++;
       }
       list.querySelector('[data-empty]').hidden = count !== 0;
-      list.querySelector('[data-writing-count]').textContent = `${count} ${count === 1 ? 'entry' : 'entries'}`;
+      list.querySelector('[data-writing-count]').textContent = `${count} ${count === 1 ? 'post' : 'posts'}`;
     });
   })();
 </script>

@@ -5,7 +5,7 @@ import WritingList from '../../components/WritingList.astro';
 import { getBlogPosts } from '../../lib/content';
 const posts = await getBlogPosts();
 ---
-<BaseLayout title="Articles" description="Reflections and field reports on developer experience, open source, and community.">
-  <PageHeader title="Articles" description="Ideas, experiences, and field notes from engineering and developer advocacy." eyebrow="Writing / Articles" />
+<BaseLayout title="Articles" description="Things I’ve learned from building software and spending time in developer communities.">
+  <PageHeader title="Articles" description="Things I’ve learned from building software and spending time in developer communities." eyebrow="Writing / Articles" />
   <WritingList posts={posts} selected="article" />
 </BaseLayout>

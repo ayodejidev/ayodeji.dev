@@ -1,7 +1,5 @@
 ---
 title: "Speaking"
-description: "Talks about open source, InnerSource, AI, developer experience, and community."
+description: "I speak about building better developer tools, making documentation useful to AI agents, and helping teams work together."
 eyebrow: "On stage"
 ---
-
-I speak about the systems and practices that help developers work together: open source, InnerSource, AI, developer experience, and community.

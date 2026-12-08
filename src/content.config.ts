@@ -94,6 +94,7 @@ const pages = defineCollection({
     description: z.string().trim().min(1),
     eyebrow: z.string().trim().min(1).optional(),
     coffeeChatUrl: httpsUrl.optional(),
+    selectedWork: uniqueList(sitePath),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
