@@ -1,5 +1,5 @@
 import { selectFeatured } from './featured-selection.mjs';
-import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 
 type PublicCollection = 'blog' | 'events' | 'featured' | 'projects' | 'pages';
 
@@ -18,8 +18,8 @@ export interface ContentRecord {
 }
 
 export async function getPage(id: string) {
-  const page = await getEntry('pages', id);
-  if (!page || page.data.draft) throw new Error(`Missing public page content: ${id}`);
+  const page = (await getPublicEntries('pages')).find((entry) => entry.id === id);
+  if (!page) throw new Error(`Missing public page content: ${id}`);
   return page;
 }
 
@@ -136,7 +136,7 @@ async function getContentCards(): Promise<FeaturedContent[]> {
     ...events.map((entry) => [`event/${entry.id}`, { image: entry.data.cover, imageAlt: entry.data.coverAlt }] as const),
     ...appearances.map((entry) => [`featured/${entry.id}`, { image: entry.data.image, imageAlt: entry.data.imageAlt }] as const),
   ]);
-  const pageRoutes: Record<string, string> = { home: '/', about: '/#about', blog: '/blog', speaking: '/speaking', featured: '/featured', connect: '/connect' };
+  const pageRoutes: Record<string, string> = { home: '/', about: '/#about', blog: '/blog', speaking: '/speaking', featured: '/featured', connect: '/connect', uses: '/uses' };
   const candidates: FeaturedContent[] = [
     ...records.map((record) => ({ ...record, ...media.get(`${record.type}/${record.id}`) })),
     ...pages.filter((entry) => entry.data.featured).map((entry): FeaturedContent => {

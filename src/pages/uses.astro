@@ -1,0 +1,24 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { getPage } from '../lib/content';
+import '../styles/uses.css';
+
+const page = await getPage('uses');
+const { Content, headings, remarkPluginFrontmatter } = await render(page);
+const counts: number[] = remarkPluginFrontmatter.usesCategoryCounts ?? [];
+const categories = headings.filter((heading) => heading.depth === 2)
+  .map((heading, index) => ({ ...heading, count: counts[index] ?? 0 }));
+---
+<BaseLayout title={page.data.title} description={page.data.description}>
+  <PageHeader {...page.data} />
+  <nav class="uses-categories writing-categories shell" aria-label="Uses categories">
+    {categories.map((category) => (
+      <a href={`#${category.slug}`} aria-label={`${category.text}, ${category.count} ${category.count === 1 ? 'item' : 'items'}`}>
+        {category.text}<span class="meta" aria-hidden="true">{category.count}</span>
+      </a>
+    ))}
+  </nav>
+  <div class="uses-content shell"><Content /></div>
+</BaseLayout>

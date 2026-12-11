@@ -7,6 +7,7 @@ const dist = new URL('dist/', root);
 const required = [
   'index.html', 'about/index.html', 'blog/index.html', 'speaking/index.html', 'featured/index.html',
   '404.html', 'rss.xml', 'connect/index.html', 'markdown/connect.md', 'raw/pages/connect.md',
+  'uses/index.html', 'markdown/uses.md', 'raw/pages/uses.md',
   'feed.json', 'content-index.json', 'llms.txt', 'robots.txt', 'sitemap-index.xml',
   'blog/devrelcon-new-york-2026-building-for-humans-agents-and-the-next-billion-builders/index.html',
   'blog/my-devrelcon-new-york-2025-experience/index.html',
@@ -58,6 +59,16 @@ for (const file of htmlFiles) {
   const source = await readFile(file, 'utf8');
   assert(!/\/_next\/|api\.hashnode|gql\.hashnode/iu.test(source), `${file} contains a legacy runtime reference`);
   assert(!/<img[^>]+src=["']https?:\/\//iu.test(source), `${file} contains a remote image`);
+  for (const [anchor] of source.matchAll(/<a\b[^>]*>/giu)) {
+    const href = anchor.match(/\bhref=["']([^"']*)["']/iu)?.[1];
+    if (!href) continue;
+    let destination;
+    try { destination = new URL(href, 'https://ayodeji.dev'); } catch { continue; }
+    if (!['http:', 'https:'].includes(destination.protocol) || destination.origin === 'https://ayodeji.dev') continue;
+    assert(/\btarget=["']_blank["']/iu.test(anchor), `${file} has an external link without a new-tab target: ${href}`);
+    const relations = anchor.match(/\brel=["']([^"']*)["']/iu)?.[1].split(/\s+/u) ?? [];
+    assert(relations.includes('noopener') && relations.includes('noreferrer'), `${file} has an external link without safe relations: ${href}`);
+  }
   const isRedirect = /<meta http-equiv=["']refresh["']/iu.test(source);
   assert(isRedirect || /<main\b/iu.test(source), `${file} has no main landmark`);
   if (!isRedirect) {

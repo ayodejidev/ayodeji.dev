@@ -14,6 +14,6 @@ const slug = slugFor(post);
     <h2><a href={`/blog/${slug}`}>{post.data.title}</a></h2>
     <p>{post.data.description}</p>
     <div class="tag-row">{post.data.tags.slice(0, 4).map((tag) => <a href={`/topics/${tag}`}>#{topicLabel(tag)}</a>)}</div>
-    {horizontal && <div class="link-row"><a href={`/blog/${slug}`}>Read {post.data.kind === 'guide' ? 'guide' : 'article'} →</a></div>}
+    {horizontal && <div class="link-row"><a href={`/blog/${slug}`}>Read {post.data.kind === 'guide' ? 'guide' : 'article'}</a></div>}
   </div>
 </article>

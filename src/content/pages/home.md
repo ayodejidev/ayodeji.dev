@@ -1,7 +1,7 @@
 ---
 title: "Ayodeji Ogundare"
 description: "Developer advocate at Adyen, working on developer tools, documentation, and open source."
-eyebrow: "Developer Advocate · Open Source · Engineering"
+eyebrow: "Developer advocate at Adyen"
 selectedWork:
   - /blog/i-gave-my-ai-agents-their-own-macos-account
   - /speaking/beyond-scraping-agent-ready-documentation

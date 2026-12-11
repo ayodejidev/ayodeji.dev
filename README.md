@@ -10,6 +10,9 @@ The Developer Field Notes site theme is documented in
 [the design specification](docs/design-system.md), with a
 [light/dark visual specimen](docs/design-system.html) and reusable tokens in
 `src/styles/design-tokens.css`. All pages use these tokens through the shared layout.
+Quiet editorial (v2) is the shared design across the site, including archives,
+articles, guides, talks, Connect, search, and the footer. `BaseLayout` applies it
+to every page; use the shared tokens and components for new routes.
 
 ## Local development
 
@@ -156,6 +159,33 @@ The home Markdown body supplies the short hero introduction.
 
 Raw Markdown includes the flag, and `content-index.json` keeps schema version 2
 with an additive optional `featured` property on its existing record types.
+
+## Uses page
+
+Edit `src/content/pages/uses.md` to manage `/uses`. The frontmatter supplies the
+title and description. In the body, use `##` headings for categories and ordinary
+Markdown list items with a bold, linked product name and an indented description:
+
+```markdown
+## Desk setup
+
+- **[Product name](https://example.com/product)**
+
+  A short description or useful specifications.
+```
+
+The page uses the shared design tokens, with two columns on larger screens and
+one on mobile. Category navigation and item counts are generated at build time
+from the Markdown headings and top-level list items. No separate category list
+or manual counts are needed. It is linked from the footer and available at `/markdown/uses.md`
+and `/raw/pages/uses.md`. Set `featured: true` to include it in the Featured
+archive. Keep purchase receipts and private account links out of the content.
+Use public manufacturer or retailer URLs without affiliate or tracking parameters.
+External links across the site open in a new tab. Keep using ordinary Markdown
+links in content; templates use `src/components/Link.astro` for outbound or mixed
+destinations. Internal links, page anchors, email, and telephone links keep their
+usual behaviour. External links preserve existing relations and add
+`noopener noreferrer`.
 
 ## Connect page
 

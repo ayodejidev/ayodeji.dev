@@ -1,4 +1,5 @@
 ---
+import Link from '../../components/Link.astro';
 import TalkRecording from '../../components/TalkRecording.astro';
 import TalkResourceLinks from '../../components/TalkResourceLinks.astro';
 import { getTalkResources } from '../../lib/talk-resources.mjs';
@@ -43,7 +44,7 @@ const jsonLd = {
     <p class="lede">{event.data.description}</p>
     <div class="meta"><time datetime={event.data.date.toISOString()}>{formatDate(event.data.date)}</time> · {event.data.location}</div>
     <div class="tag-row">{event.data.tags.map((tag) => <a href={`/topics/${tag}`}>#{topicLabel(tag)}</a>)}</div>
-    {event.data.eventUrl && <div class="link-row"><a href={event.data.eventUrl}>Event page ↗</a></div>}
+    {event.data.eventUrl && <div class="link-row"><Link href={event.data.eventUrl}>Event page</Link></div>}
   </header>
   {event.data.cover && <figure class="article-cover"><Image src={event.data.cover} alt={event.data.coverAlt ?? ''} widths={[768, 1120, 1600]} sizes="(max-width: 1120px) 100vw, 1120px" /></figure>}
   <TalkRecording videoUrl={event.data.videoUrl} title={event.data.title} />

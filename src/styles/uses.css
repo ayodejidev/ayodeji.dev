@@ -1,0 +1,16 @@
+/* Plain Markdown lists, using the shared Quiet editorial type and spacing. */
+.uses-categories a:hover { background: var(--surface-soft); }
+.uses-content { padding-bottom: var(--space-16); font-size: var(--type-body); line-height: var(--leading-body); }
+.uses-content > h2 { margin: var(--space-12) 0 var(--space-8); padding-top: var(--space-8); border-top: 1px solid var(--line); font-size: var(--type-section); font-weight: 600; scroll-margin-top: 100px; }
+.uses-content > h2:first-child { margin-top: 0; }
+.uses-content > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-12); list-style: none; padding: 0; margin: 0; }
+.uses-content > ul > li { min-width: 0; overflow-wrap: anywhere; }
+.uses-content li > p { margin: var(--space-3) 0 0; color: var(--muted); }
+.uses-content li > p:first-child { margin-top: 0; color: var(--text); font-size: var(--type-entry); line-height: 1.3; letter-spacing: -.025em; }
+.uses-content li strong { font-weight: 500; }
+.uses-content li strong a { color: var(--text); text-decoration-color: var(--control-border); text-underline-offset: .2em; }
+.uses-content li strong a:hover { color: var(--brand); text-decoration-color: currentColor; }
+@media (max-width: 679px) {
+  .uses-content { padding-bottom: 2.5rem; }
+  .uses-content > ul { grid-template-columns: minmax(0, 1fr); }
+}

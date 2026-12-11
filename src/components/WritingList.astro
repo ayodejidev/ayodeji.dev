@@ -18,7 +18,7 @@ const categories = [
   <div class="card-list">{visible.map((post) => <ArticleCard post={post} horizontal />)}</div>
   <div class="empty-state" data-empty hidden={visible.length !== 0}>
     <p>No posts found. Try another search, or search the whole site.</p>
-    <button class="button secondary" type="button" data-search-open data-search-query-from="writing-filter">Search the whole site →</button>
+    <button class="button secondary" type="button" data-search-open data-search-query-from="writing-filter">Search the whole site</button>
   </div>
 </section>
 <script is:inline>

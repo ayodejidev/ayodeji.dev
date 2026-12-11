@@ -1,4 +1,4 @@
-/* Developer Field Notes v1. Opt in by importing before component styles.
+/* Developer Field Notes v2: Quiet editorial, shared by every page.
    Token contract and permitted pairings: docs/design-system.md. */
 :root[data-design='field-notes'] {
   color-scheme: light;
@@ -18,18 +18,22 @@
   --code-bg: #202124;
   --code-text: #f7f5f0;
   --shadow: 0 12px 32px rgb(32 33 36 / 12%);
-  --radius: 2px;
+  --radius-control: 6px;
+  --radius-media: 8px;
+  --radius: var(--radius-control);
   --shell: 1120px;
   --reading: 680px;
   --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  --type-label: .75rem;
+  --type-label: .875rem;
   --type-small: .875rem;
   --type-body: 1rem;
   --type-prose: 1.125rem;
-  --type-card: clamp(1.25rem, 2vw, 1.5rem);
-  --type-section: clamp(1.75rem, 3vw, 2.25rem);
-  --type-display: clamp(2.5rem, 5vw, 4rem);
+  --type-intro: clamp(1.125rem, 1.7vw, 1.25rem);
+  --type-entry: clamp(1.25rem, 2vw, 1.5rem);
+  --type-card: clamp(1.375rem, 2.3vw, 1.75rem);
+  --type-section: clamp(1.5rem, 2.8vw, 2rem);
+  --type-display: clamp(2.5rem, 5vw, 3.5rem);
   --leading-heading: 1.12;
   --leading-body: 1.65;
   --leading-prose: 1.75;

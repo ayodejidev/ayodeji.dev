@@ -1,4 +1,7 @@
-<dialog class="search-dialog" data-search-dialog aria-labelledby="search-title">
+---
+import { site } from '../data/site';
+---
+<dialog class="search-dialog" data-search-dialog data-site-origin={new URL(site.url).origin} aria-labelledby="search-title">
   <div class="search-header">
     <div>
       <p class="eyebrow">Across the site</p>
@@ -67,6 +70,11 @@
         const link = document.createElement('a');
         link.className = 'search-result';
         link.href = record.url;
+        const destination = new URL(link.href);
+        if (['http:', 'https:'].includes(destination.protocol) && destination.origin !== location.origin && destination.origin !== dialog.dataset.siteOrigin) {
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        }
         const meta = document.createElement('span');
         meta.className = 'meta';
         meta.textContent = record.writingKind === 'guide' ? 'Guide' : (labels[record.type] ?? record.type);
