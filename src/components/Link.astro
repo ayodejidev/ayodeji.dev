@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { site } from '../data/site';
+import { externalLinkAttributes } from '../lib/external-links.mjs';
+
+type Props = HTMLAttributes<'a'>;
+const { href, rel, target, ...attributes } = Astro.props;
+const external = externalLinkAttributes(href, site.url, rel);
+---
+<a {...attributes} href={href} target={external.target ?? target} rel={external.rel ?? rel}><slot /></a>

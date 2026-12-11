@@ -1,4 +1,5 @@
 ---
+import Link from './Link.astro';
 import type { ContentRecord } from '../lib/content';
 interface Props { records: ContentRecord[]; }
 const { records } = Astro.props;
@@ -12,9 +13,9 @@ const labels = { article: 'Article', event: 'Talk', featured: 'Featured', projec
         <article class="card related-card">
           <div class="card-body">
             <p class="eyebrow">{record.writingKind === 'guide' ? 'Guide' : labels[record.type]}</p>
-            <h3><a href={record.url}>{record.title}{record.type === 'featured' ? ' ↗' : ''}</a></h3>
+            <h3><Link href={record.url}>{record.title}</Link></h3>
             <p>{record.description}</p>
-            <div class="link-row"><a href={record.url}>{record.type === 'event' ? 'Talk details →' : record.type === 'featured' ? 'View ↗' : record.type === 'project' ? 'View project →' : record.writingKind === 'guide' ? 'Read guide →' : 'Read article →'}</a></div>
+            <div class="link-row"><Link href={record.url}>{record.type === 'event' ? 'Talk details' : record.type === 'featured' ? 'View' : record.type === 'project' ? 'View project' : record.writingKind === 'guide' ? 'Read guide' : 'Read article'}</Link></div>
           </div>
         </article>
       ))}

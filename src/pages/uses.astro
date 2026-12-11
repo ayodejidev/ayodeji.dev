@@ -1,0 +1,82 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { getPage } from '../lib/content';
+import '../styles/uses.css';
+
+const page = await getPage('uses');
+const { Content, headings, remarkPluginFrontmatter } = await render(page);
+const counts: number[] = remarkPluginFrontmatter.usesCategoryCounts ?? [];
+const categories = headings.filter((heading) => heading.depth === 2)
+  .map((heading, index) => ({ ...heading, count: counts[index] ?? 0 }));
+---
+<BaseLayout title={page.data.title} description={page.data.description}>
+  <div class="uses-page">
+    <PageHeader {...page.data} />
+    <nav class="uses-categories writing-categories shell" aria-label="Uses categories">
+      {categories.map((category) => (
+        <a href={`#${category.slug}`} aria-label={`${category.text}, ${category.count} ${category.count === 1 ? 'item' : 'items'}`}>
+          {category.text}<span class="meta" aria-hidden="true">{category.count}</span>
+        </a>
+      ))}
+    </nav>
+    <div class="uses-content shell"><Content /></div>
+  </div>
+</BaseLayout>
+
+<script>
+  const page = document.querySelector<HTMLElement>('.uses-page');
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const navigation = page?.querySelector<HTMLElement>('.uses-categories');
+  if (page && header && navigation) {
+    const headings = [...page.querySelectorAll<HTMLElement>('.uses-content > h2[id]')];
+    const links = [...navigation.querySelectorAll<HTMLAnchorElement>('a')];
+    let activeId: string | undefined;
+    let pending = false;
+    const updateCurrent = () => {
+      pending = false;
+      if (!headings.length) return;
+      // Match the jump-link offset, including the sticky navigation height.
+      const boundary = parseFloat(getComputedStyle(headings[0]).scrollMarginTop) + 1;
+      let current = headings[0].id;
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top <= boundary) current = heading.id;
+      }
+      const visibleLink = links.find((link) => link === document.activeElement && link.matches(':focus-visible'))
+        ?? links.find((link) => link.getAttribute('href') === `#${current}`);
+      if (visibleLink && navigation.scrollWidth > navigation.clientWidth) {
+        const bounds = navigation.getBoundingClientRect();
+        const item = visibleLink.getBoundingClientRect();
+        const inset = parseFloat(getComputedStyle(navigation).paddingInlineStart);
+        // Keep keyboard focus visible; otherwise reveal the active category.
+        navigation.scrollLeft += Math.min(0, item.left - bounds.left - inset) + Math.max(0, item.right - bounds.right + inset);
+      }
+      if (current === activeId) return;
+      activeId = current;
+      for (const link of links) {
+        if (link.getAttribute('href') === `#${current}`) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    };
+    const schedule = () => {
+      if (!pending) { pending = true; requestAnimationFrame(updateCurrent); }
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('hashchange', schedule);
+    navigation.addEventListener('focusin', schedule);
+    navigation.addEventListener('focusout', schedule);
+
+    // Keep sticky and anchor offsets accurate when navigation or text size changes.
+    const updateOffsets = () => {
+      page.style.setProperty('--uses-header-height', `${header.offsetHeight}px`);
+      page.style.setProperty('--uses-nav-height', `${navigation.offsetHeight}px`);
+      schedule();
+    };
+    updateOffsets();
+    const observer = new ResizeObserver(updateOffsets);
+    observer.observe(header);
+    observer.observe(navigation);
+  }
+</script>

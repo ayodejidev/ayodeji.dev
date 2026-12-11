@@ -6,12 +6,13 @@ import { site } from '../../data/site';
 type Document = { path: string; title: string; description: string; body: string; complete?: boolean };
 
 export async function getStaticPaths() {
-  const [posts, events, records, topics, home, blogPage, speakingPage, featuredPage, featuredItems, selectedWork, connectPage] = await Promise.all([
+  const [posts, events, records, topics, home, blogPage, speakingPage, featuredPage, featuredItems, selectedWork, connectPage, usesPage] = await Promise.all([
     getBlogPosts(), getEvents(), getContentRecords(), getTopics(),
-    getPage('home'), getPage('blog'), getPage('speaking'), getPage('featured'), getFeaturedContent(), getSelectedWork(), getPage('connect'),
+    getPage('home'), getPage('blog'), getPage('speaking'), getPage('featured'), getFeaturedContent(), getSelectedWork(), getPage('connect'), getPage('uses'),
   ]);
   const list = (items: typeof records) => items.map((item) => `- [${item.title}](${item.url}): ${item.description}`).join('\n');
   const documents: Document[] = [
+    { path: 'uses', title: usesPage.data.title, description: usesPage.data.description, body: usesPage.body ?? '' },
     { path: 'index', title: home.data.title, description: home.data.description, body: `${home.body ?? ''}${selectedWork.length ? '\n\n## Featured\n\n' + selectedWork.map((item) => `- [${item.title}](${item.url}): ${item.description}`).join('\n') : ''}\n\n## Writing\n\n${list(records.filter((item) => item.type === 'article'))}\n\n## Talks\n\n${list(records.filter((item) => item.type === 'event' && !selectedWork.some((selected) => selected.url === item.url)))}\n\n[All talks](/speaking)\n\n[Subscribe on Substack](${site.social.substack})` },
     { path: 'connect', title: connectPage.data.title, description: connectPage.data.description, body: `${connectPage.body ?? ''}\n\n## Invite me to speak\n\nWant me to speak at your event? Tell me a little about it, when it’s happening, and who’ll be there.\n\n[Message me on LinkedIn](${site.social.linkedin})\n\n## Book a coffee chat\n\nLet’s talk about developer tools, open source, or something you’re working on.\n\n${connectPage.data.coffeeChatUrl ? `[Book a coffee chat](${connectPage.data.coffeeChatUrl})` : 'Booking link coming soon'}\n\n## Find me online\n\n${Object.entries(site.social).map(([label, url]) => `- [${label}](${url})`).join('\n')}` },
     { path: 'blog', title: blogPage.data.title, description: blogPage.data.description, body: `${blogPage.body ?? ''}\n\n${list(records.filter((item) => item.type === 'article'))}` },

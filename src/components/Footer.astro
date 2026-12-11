@@ -1,4 +1,5 @@
 ---
+import Link from './Link.astro';
 import { site } from '../data/site';
 ---
 <footer class="site-footer">
@@ -9,7 +10,7 @@ import { site } from '../data/site';
         <h2 id="footer-subscribe-title">What I’m learning</h2>
         <p>I write about developer tools, open source, and things I learn along the way.</p>
       </div>
-      <a class="button footer-subscribe-link" href={site.social.substack}>Subscribe on Substack <span aria-hidden="true">↗</span></a>
+      <Link class="button footer-subscribe-link" href={site.social.substack}>Subscribe on Substack</Link>
     </section>
     <div class="footer-directory">
       <div class="footer-identity">
@@ -22,6 +23,7 @@ import { site } from '../data/site';
           <li><a href="/blog">Writing</a></li>
           <li><a href="/guides">Technical guides</a></li>
           <li><a href="/speaking">Speaking</a></li>
+          <li><a href="/uses">Uses</a></li>
           <li><a href="/featured">Featured</a></li>
         </ul>
       </nav>
@@ -33,6 +35,6 @@ import { site } from '../data/site';
         </ul>
       </nav>
     </div>
-    <div class="footer-bottom"><p>© {new Date().getUTCFullYear()} {site.name}.</p><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+    <div class="footer-bottom"><p>© {new Date().getUTCFullYear()} {site.name}.</p><a href="#top">Back to top</a></div>
   </div>
 </footer>

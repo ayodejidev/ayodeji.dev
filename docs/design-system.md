@@ -1,10 +1,11 @@
 # Developer Field Notes
 
-Version 1 · ayodeji.dev · 28 October 2026
+Version 2 · Quiet editorial · ayodeji.dev · 11 December 2026
 
 A personal publication for a developer advocate who builds, writes, and speaks.
-The visual identity combines a warm reading surface, technical metadata, and
-precise ruled layouts. The person introduces the work; the work carries the page.
+The visual identity combines a warm reading surface, clear typography, original
+photography, and generous spacing. The person introduces the work; the work carries
+the page. Rules separate sections, while space groups related content.
 
 ## Files and adoption
 
@@ -18,18 +19,29 @@ shared palette and scales; `global.css` provides component foundations;
 `field-notes.css` provides shared page treatments; `home.css` holds homepage
 compositions. Keep all public queries behind `getPublicEntries()` and its helpers.
 
+Quiet editorial is the shared design across the site. `BaseLayout` sets
+`data-design-variant="quiet-editorial"` on every page, and the v2 type and shape
+tokens are the global defaults. Archives, articles, guides, talks, Connect, search,
+and the footer use the same sans-serif labels, control shapes, and spacing.
+The palette, theme preference, public content, and URLs are unchanged. Reuse shared
+components and tokens when adding routes; the specimen previews these foundations.
+
 ## Design principles
 
 1. Lead with useful work. Give article titles and talk subjects the strongest hierarchy.
 2. Keep a human presence. Use the real portrait, natural language, and original photography.
-3. Make structure visible. Align metadata and divide groups with one-pixel rules.
-4. Use developer cues with purpose. Monospace supports dates, topics, code, and shortcuts.
+3. Make structure easy to follow. Align content and use rules at meaningful boundaries.
+4. Use developer cues with purpose. Monospace supports code and keyboard shortcuts;
+   dates, topics, and navigation use readable sans-serif text.
 5. Make the default experience complete. Navigation and content work without JavaScript;
    search, theme persistence, and copy controls enhance it.
 
-References: [Claude.dev](https://claude.dev/) for its writing and topic structure;
-[Stripe.dev](https://stripe.dev/) for its mixed-content index and labelled sections.
-The palette and component rules below are specific to this site.
+References: [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/typography)
+for legibility and hierarchy; [IBM Carbon](https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/overview)
+for alignment and spacing; [GitHub Primer](https://primer.style/product/primitives/color/)
+for semantic colour roles. The earlier [Claude.dev](https://claude.dev/) and
+[Stripe.dev](https://stripe.dev/) references still inform the writing and mixed-content
+structure. The palette and component rules below are specific to this site.
 
 ## Colour
 
@@ -55,34 +67,47 @@ Do not place captions directly over photography or reduce text contrast with opa
 
 ## Typography
 
-Use the system sans-serif stack for reading and the system monospace stack for
-metadata. No external font request is required. Use weights 400, 500, 600, and 700.
+Use the system sans-serif stack for reading, navigation, and supporting text.
+Reserve the system monospace stack for code and keyboard shortcuts. No external
+font request is required. Use 400 for text, 500 for content titles and actions,
+and 600 for page and section headings.
 
 | Role | Token | Size | Leading / weight |
 | --- | --- | --- | --- |
-| Hero and article title | `--type-display` | 40–64px fluid | 1.12 / 600 |
-| Section heading | `--type-section` | 28–36px fluid | 1.2 / 600 |
-| Card or row title | `--type-card` | 20–24px fluid | 1.3 / 600 |
+| Hero title | `--type-display` | 40–56px fluid | 1.12 / 600 |
+| Introduction | `--type-intro` | 18–20px fluid | 1.65 / 400 |
+| Section heading | `--type-section` | 24–32px fluid | 1.2 / 600 |
+| Featured title | `--type-card` | 22–28px fluid | 1.3 / 500 |
+| Index row title | `--type-entry` | 20–24px fluid | 1.3 / 500 |
 | Article body | `--type-prose` | 18px | 1.75 / 400 |
 | Interface body | `--type-body` | 16px | 1.65 / 400 |
 | Secondary interface text | `--type-small` | 14px | 1.5 / 400 |
-| Metadata and section labels | `--type-label` | 12px | 1.5 / 500, monospace |
+| Metadata and section labels | `--type-label` | 14px | 1.5–1.6 / 400, sans-serif |
 
-Heading tracking: -0.03em; body: normal; uppercase labels: 0.06em.
-Use sentence case for titles. Limit uppercase to short labels. Avoid monospace
-paragraphs. Metadata must remain readable at browser zoom and may wrap.
+Heading tracking: -0.025em to -0.04em; body and metadata: normal.
+Use sentence case for titles and supporting labels. Avoid uppercase category
+strips and monospace paragraphs. Metadata must remain readable at browser zoom
+and may wrap. Use these shared roles across page types rather than adding
+independent font scales for each template.
 
 ## Layout and spacing
 
 Use a 4px base with 4, 8, 12, 16, 24, 32, 48, 64, and 96px spacing tokens.
 Page width is 1120px; reading width is 680px. Page gutters range from 20 to 40px.
 Main sections use 64px vertical space on desktop and 40px on small screens.
-Content rows use 24px vertical padding; adjacent metadata items use 8–12px gaps.
+Content rows use 32px vertical padding; adjacent metadata items use 8–12px gaps.
+Use 48px between featured columns on desktop, 32px at intermediate widths.
+Keep 16px between shared card rows and 24px from a cover to its metadata.
+
+Use `--radius-control: 6px` for controls and `--radius-media: 8px` for portrait
+and cover images. `--radius` aliases the control radius within the variant.
+Keep content groups open on the canvas; reserve bounded surfaces and shadows
+for controls and overlays. Do not add a rounded panel around every article.
 
 | Viewport | Layout |
 | --- | --- |
 | Below 680px | One column; stacked metadata; full-width actions when needed |
-| 680–899px | Two columns for selected work; compact navigation |
+| 680–899px | Two columns for Featured; compact navigation |
 | 900px and wider | Full navigation; introduction with portrait; aligned index rows; article sidebar |
 
 Use `minmax(0, 1fr)` for flexible grid tracks and allow long titles to wrap.
@@ -94,29 +119,34 @@ Retain useful media on mobile; reduce its size or stack it above the title.
 
 ### Header and navigation
 
-Use a 64px minimum header height with a bottom rule. The identity is `ayodeji.dev`.
-Keep Writing, Speaking, and Connect as the primary navigation; the identity
+Use a 72px minimum header height with a bottom rule. The identity is `ayodeji.dev`.
+Keep Writing, Speaking, Uses, and Connect as the primary navigation; the identity
 links home. Use clear 22px search and theme icons, with a visible Search label
 when space allows. Projects may
 remain a homepage section until a dedicated route exists. Mark the current page
 with `aria-current="page"`, darker text, and an underline. Below 900px use the
 existing native disclosure menu. Search and theme controls have 44px targets and
 accessible names. Display the search shortcut as a hint, never as the only trigger.
+In Quiet editorial, identity and navigation use sans-serif text. Desktop navigation
+links also have a 44px minimum height. Keep the existing native search and theme controls.
 
 ### Personal introduction
 
 Use a two-column composition with text and a 160–220px portrait on desktop.
-Put the name above a concise role statement, followed by at most two short
-sentences. Use one primary action and one secondary action. Keep social links
-below the introduction. On mobile, stack the portrait and copy in DOM reading order.
-Give the image useful alt text; retain the source image's natural colour.
+Use a short sentence-case role above the name, followed by at most two short
+sentences. Show “Read my writing” as an underlined blue text action and “Connect
+with me” as a quieter text action; both retain 44px targets. Keep social links
+below the introduction. On mobile, show a 120px portrait above the copy.
+Give the image useful alt text; retain the source image's natural colour and
+soften its corners with the media radius.
 
 ### Featured content
 
 The homepage's “Featured” section uses ordered canonical paths in `selectedWork` on
 `src/content/pages/home.md`. Resolve those paths through public-content helpers;
-fail the build for missing or unpublished selections. Use two ruled columns on
-desktop and one on mobile. Do not repeat selected talks in the homepage talk list.
+fail the build for missing or unpublished selections. Use two open columns on
+desktop and one on mobile. Keep original covers at 16:9 with softly rounded corners
+and no enclosing card border. Do not repeat selected talks in the homepage talk list.
 Across each desktop pair, share rows for covers, metadata, titles, descriptions,
 topics, and action links. Let the tallest content set each row's height so titles,
 descriptions, and actions align without truncation or fixed text heights. On mobile,
@@ -132,11 +162,12 @@ the homepage selection, so older work remains available.
 
 ### Content index row
 
-Use a semantic list with a top rule and one bottom rule per item. Desktop columns:
-112px date, flexible title and description, 96px type or duration. Put topics below
-the description. On mobile place date and type above the title. The title is the
+Use a semantic list with rules between items. Desktop columns:
+112px date, flexible title and description, 100px type or duration. Put topics below
+the description. On mobile, stack date, content, and type in reading order. The title is the
 main link; topic links are separate siblings, with no nested interactive elements.
-Hover adds a soft background and underlines the title; keyboard focus remains clear.
+Hover underlines the title; keyboard focus remains clear. Avoid full-row fills
+in content archives, where spacing already separates the entries.
 
 ### Talk row
 
@@ -149,20 +180,29 @@ dot or colour alone. Preserve current event timing behaviour and public filterin
 
 Use two restrained columns on larger screens, one on mobile. Each item includes
 a name, a specific description of the work, topics, and explicit outbound links.
-Use original cover media where available. Square corners and rules provide grouping;
+Use original cover media where available. Spacing and shared alignment provide grouping;
 shadows are reserved for overlays. Add outcomes only when supported by source content.
 
 ### Buttons and links
 
-Primary: brand fill, on-brand text, 1px border, 2px radius, minimum 44px height.
+Primary button: brand fill, on-brand text, 1px border, 6px radius, minimum 44px height.
 Secondary: transparent fill, text colour, control-border outline. Hover uses
 brand-strong for primary and surface-soft for secondary. Use anchors for navigation
 and buttons for actions. Inline prose links are underlined at rest. Icon controls
 need accessible names. Disabled actions have an explicit explanation where needed.
+Use a text action for editorial navigation when a button fill would compete with
+the content. Primary text actions are underlined at rest; secondary actions have
+an underline on hover and retain the same visible keyboard focus.
+Do not append decorative arrow glyphs to links, titles, or action labels.
+Use descriptive wording, underlines, and visible focus to identify links.
+External web links open in a new tab with `rel="noopener noreferrer"`. Use the
+shared `Link.astro` component for template destinations that can be external;
+Markdown links receive the same attributes at build time. Internal navigation
+and contents links stay in the same tab.
 
 ### Topics and filters
 
-Render topic links as quiet monospace text with generous interactive padding.
+Render topic links as quiet sans-serif text with generous interactive padding.
 Use a visible underline or filled neutral surface for the selected filter, with
 `aria-pressed` on toggle buttons. Keep topic slugs lowercase ASCII while rendering
 human-readable labels. Filtering must provide an empty state and a clear reset.
@@ -194,12 +234,12 @@ Use the shared footer on every page. Start with a newsletter section describing
 what readers can expect and link to the existing Substack destination. Follow
 with the site identity and grouped Explore and Connect links, then copyright
 and a back-to-top link. Use ruled divisions, the neutral soft surface, and native
-links. Stack the newsletter and link groups on small screens. Keep the homepage
+links, sentence-case labels, and sans-serif metadata. Stack the newsletter and link groups on small screens. Keep the homepage
 free of a duplicate newsletter block. No embedded subscription form is needed.
 
 ## Page compositions
 
-- **Home:** two-sentence introduction → selected work → latest writing → upcoming/recent
+- **Home:** two-sentence introduction → Featured → latest writing → upcoming/recent
   talks → footer (including newsletter). Omit empty groups.
 - **Blog:** title and short introduction → topic navigation → article index → footer.
 - **Speaking:** short description → Invite me to speak → upcoming talks in ascending date order → past talks
@@ -207,6 +247,16 @@ free of a duplicate newsletter block. No embedded subscription form is needed.
 - **Connect:** introduction → dedicated speaking inquiries with async contact →
   separate coffee chat booking, alongside social channels → footer.
 - **Featured:** introduction → interviews, community work, and appearances → footer.
+- **Uses:** title and introduction → category jump links with item counts →
+  Markdown categories with open two-column gear lists → footer. Reuse the Writing
+  category controls, with 44px targets and one horizontally scrollable row on mobile.
+  Keep the active category in view as the reader moves between sections. Keep this navigation
+  sticky below the site header, with an opaque theme background and section-jump
+  offsets that account for its height. Highlight the section being read
+  with the shared active category treatment and `aria-current="location"`,
+  updating on scroll without changing the URL or keyboard focus. Generate labels,
+  anchors, and counts from Markdown. Stack the lists on mobile. Use shared entry-title and body-text
+  roles, with a quiet rule before each category and no enclosing card surfaces.
 - **Article/talk:** title and metadata → optional cover → body and contents → source
   links and related work → footer.
 

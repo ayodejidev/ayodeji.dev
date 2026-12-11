@@ -1,4 +1,5 @@
 ---
+import Link from './Link.astro';
 import type { CollectionEntry } from 'astro:content';
 import { topicLabel } from '../lib/content';
 interface Props { project: CollectionEntry<'projects'>; }
@@ -10,6 +11,6 @@ const { project } = Astro.props;
     <h2>{project.data.title}</h2>
     <p>{project.data.description}</p>
     <div class="tag-row">{project.data.tags.map((tag) => <a href={`/topics/${tag}`}>#{topicLabel(tag)}</a>)}</div>
-    <div class="link-row"><a href={project.data.link}>View project ↗</a>{project.data.github && project.data.github !== project.data.link && <a href={project.data.github}>GitHub ↗</a>}</div>
+    <div class="link-row"><Link href={project.data.link}>View project</Link>{project.data.github && project.data.github !== project.data.link && <Link href={project.data.github}>GitHub</Link>}</div>
   </div>
 </article>

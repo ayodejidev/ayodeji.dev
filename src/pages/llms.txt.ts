@@ -8,7 +8,7 @@ export async function GET() {
     `> ${site.description}`,
     '',
     '## Primary pages',
-    '- [About Ayodeji](/#about)', '- [Writing](/blog)', '- [Guides](/guides)', '- [Articles](/blog/articles)', '- [Speaking](/speaking)', '- [Featured](/featured)', '- [Connect](/connect)',
+    '- [About Ayodeji](/#about)', '- [Writing](/blog)', '- [Guides](/guides)', '- [Articles](/blog/articles)', '- [Speaking](/speaking)', '- [Featured](/featured)', '- [Connect](/connect)', '- [Uses](/uses)',
     '', '## Articles',
     ...posts.map((post) => `- [${post.data.title}](/blog/${slugFor(post)}) (${post.data.kind}): ${post.data.description}`),
     '', '## Speaking',
