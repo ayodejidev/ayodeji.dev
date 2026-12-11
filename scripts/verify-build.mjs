@@ -76,6 +76,15 @@ for (const file of htmlFiles) {
     assert(!/href=["']\/blog\/tags\//iu.test(source), `${file} links to a legacy blog tag page`);
   }
 }
+// Hidden list markers must not remove the Uses lists from Safari's accessibility tree.
+const uses = await readFile(new URL('uses/index.html', dist), 'utf8');
+const usesContent = uses.match(/<div class="uses-content shell">([\s\S]*?)<\/main>/u)?.[1];
+assert(usesContent, 'Missing Uses content container');
+const gearLists = [...usesContent.matchAll(/<ul\b[^>]*>/giu)];
+assert(gearLists.length > 0, 'Missing Uses gear lists');
+for (const [list] of gearLists) {
+  assert(/\brole=["']list["']/iu.test(list), 'Uses gear lists need an explicit list role when markers are hidden');
+}
 const feed = JSON.parse(await readFile(new URL('feed.json', dist), 'utf8'));
 const index = JSON.parse(await readFile(new URL('content-index.json', dist), 'utf8'));
 const articles = index.records.filter((record) => record.type === 'article');

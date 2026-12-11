@@ -249,7 +249,12 @@ free of a duplicate newsletter block. No embedded subscription form is needed.
 - **Featured:** introduction → interviews, community work, and appearances → footer.
 - **Uses:** title and introduction → category jump links with item counts →
   Markdown categories with open two-column gear lists → footer. Reuse the Writing
-  category controls, with 44px targets and wrapping on mobile. Generate labels,
+  category controls, with 44px targets and one horizontally scrollable row on mobile.
+  Keep the active category in view as the reader moves between sections. Keep this navigation
+  sticky below the site header, with an opaque theme background and section-jump
+  offsets that account for its height. Highlight the section being read
+  with the shared active category treatment and `aria-current="location"`,
+  updating on scroll without changing the URL or keyboard focus. Generate labels,
   anchors, and counts from Markdown. Stack the lists on mobile. Use shared entry-title and body-text
   roles, with a quiet rule before each category and no enclosing card surfaces.
 - **Article/talk:** title and metadata → optional cover → body and contents → source

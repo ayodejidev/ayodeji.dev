@@ -12,3 +12,15 @@ export default {
     context.data.astro.frontmatter.usesCategoryCounts = counts;
   },
 };
+
+// Safari needs explicit list semantics when CSS removes the list markers.
+export const usesListSemantics = {
+  name: 'uses-list-semantics',
+  element: {
+    filter: ['ul'],
+    visit(node, context) {
+      if (!context.fileURL?.pathname.endsWith('/src/content/pages/uses.md')) return;
+      context.setProperty(node, 'role', 'list');
+    },
+  },
+};

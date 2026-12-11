@@ -1,7 +1,7 @@
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 import { externalLinksPlugin } from './src/lib/external-links.mjs';
-import usesCategories from './src/lib/uses-categories.mjs';
+import usesCategories, { usesListSemantics } from './src/lib/uses-categories.mjs';
 
 export default defineConfig({
   site: 'https://ayodeji.dev',
@@ -14,7 +14,7 @@ export default defineConfig({
       hooks: {
         'astro:config:setup': ({ config }) => {
           config.markdown.processor.options.mdastPlugins.push(usesCategories);
-          config.markdown.processor.options.hastPlugins.push(externalLinksPlugin(config.site));
+          config.markdown.processor.options.hastPlugins.push(externalLinksPlugin(config.site), usesListSemantics);
         },
       },
     },

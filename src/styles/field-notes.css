@@ -83,7 +83,7 @@ h2, .section-heading h2 { font-size: var(--type-section); font-weight: 600; }
 
 .writing-categories { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-8); }
 .writing-categories a { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--target); padding: .6rem 1rem; border: 1px solid var(--control-border); border-radius: var(--radius); text-decoration: none; }
-.writing-categories a[aria-current='page'] { background: var(--surface-soft); border-color: var(--brand); text-decoration: underline; text-underline-offset: .3em; }
+.writing-categories a:is([aria-current='page'], [aria-current='location']) { background: var(--surface-soft); border-color: var(--brand); text-decoration: underline; text-underline-offset: .3em; }
 .guide-overview { padding-bottom: var(--space-6); margin-bottom: var(--space-8); border-bottom: 1px solid var(--line); }
 .guide-overview h2 { margin-top: 0; font-size: var(--type-card); }
 .guide-overview section + section { margin-top: var(--space-6); }
