@@ -1,5 +1,5 @@
-export function formatDate(value: Date) {
-  return new Intl.DateTimeFormat('en', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(value);
+export function formatDate(value: Date, timeZone = 'UTC') {
+  return new Intl.DateTimeFormat('en', { year: 'numeric', month: 'long', day: 'numeric', timeZone }).format(value);
 }
 
 export function canonical(path: string) {

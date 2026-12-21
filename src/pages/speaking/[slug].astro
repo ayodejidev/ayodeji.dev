@@ -42,7 +42,7 @@ const jsonLd = {
     <p class="eyebrow"><span data-event-status>{timing === 'upcoming' ? 'Upcoming talk' : 'Past talk'}</span> · {event.data.event}</p>
     <h1>{event.data.title}</h1>
     <p class="lede">{event.data.description}</p>
-    <div class="meta"><time datetime={event.data.date.toISOString()}>{formatDate(event.data.date)}</time> · {event.data.location}</div>
+    <div class="meta"><time datetime={event.data.date.toISOString()}>{formatDate(event.data.date, event.data.timeZone)}</time> · {event.data.location}</div>
     <div class="tag-row">{event.data.tags.map((tag) => <a href={`/topics/${tag}`}>#{topicLabel(tag)}</a>)}</div>
     {event.data.eventUrl && <div class="link-row"><Link href={event.data.eventUrl}>Event page</Link></div>}
   </header>

@@ -2,6 +2,7 @@
 title: "Beyond Scraping: Building Agent-Ready Documentation Layers for MCP and AI Agents"
 description: "What I learned from millions of requests to Adyen’s docs, and how we made them easier for AI agents to use."
 date: 2026-10-23T17:10:00-07:00
+timeZone: "America/Los_Angeles"
 location: "San Jose, California, United States"
 event: "AGNTCon + MCPCon North America 2026"
 cover: "./cover.jpg"
@@ -11,7 +12,7 @@ aliases: []
 related: ["/speaking/open-source-and-the-new-ai-stack"]
 featured: true
 draft: false
-eventUrl: "https://events.linuxfoundation.org/agntcon-mcpcon-north-america/program/schedule/?id=1257542"
+eventUrl: "https://events.linuxfoundation.org/archive/2026/agntcon-mcpcon-north-america/program/schedule/?id=1257542"
 ---
 
 Developer documentation has traditionally been designed for people navigating pages in a browser. AI agents and code assistants use it differently: they need to locate, interpret, and turn documentation into working implementation context while a developer is actively coding.

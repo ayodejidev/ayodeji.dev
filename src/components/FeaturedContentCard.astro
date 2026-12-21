@@ -10,7 +10,7 @@ const label = item.writingKind === 'guide' ? 'Guide' : ({ article: 'Article', ev
 <article class:list={['home-feature', 'featured-content-card', { 'home-feature-text': !item.image }]}>
   {item.image && <Link class="home-feature-media" href={item.url} tabindex="-1" aria-hidden="true"><Image src={item.image} alt={item.imageAlt ?? ''} widths={[480, 800, 1200]} sizes="(max-width: 679px) 100vw, 50vw" loading="lazy" /></Link>}
   <div class="home-feature-copy">
-    <p class="meta">{label}{item.date && <> · <time datetime={item.date}>{formatDate(new Date(item.date))}</time></>}</p>
+    <p class="meta">{label}{item.date && <> · <time datetime={item.date}>{formatDate(new Date(item.date), item.timeZone)}</time></>}</p>
     <h3><Link href={item.url}>{item.title}</Link></h3>
     <p>{item.description}</p>
     {item.tags.length > 0 && <div class="home-topics">{item.tags.slice(0, 3).map((tag) => <a href={`/topics/${tag}`}>{topicLabel(tag)}</a>)}</div>}
