@@ -47,19 +47,21 @@ structure. The palette and component rules below are specific to this site.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `--bg` | `#F7F5F0` | `#1C1D1F` | Page canvas |
-| `--surface` | `#FFFEFA` | `#242528` | Search dialog, raised controls |
-| `--surface-soft` | `#EEECE6` | `#2C2D30` | Hover backgrounds, inline code, callouts |
+| `--bg` | `#F7F5F0` | `#000000` | Page canvas |
+| `--surface` | `#FFFEFA` | `#111111` | Search dialog, raised controls |
+| `--surface-soft` | `#EEECE6` | `#1C1C1C` | Hover backgrounds, inline code, callouts |
 | `--text` | `#202124` | `#F1EFE9` | Titles and body copy |
 | `--muted` | `#62635F` | `#B0B1AA` | Dates, descriptions, captions |
 | `--line` | `#D6D4CC` | `#42443F` | Decorative rules and group separators |
 | `--control-border` | `#85867F` | `#85877F` | Input boundaries and control outlines |
 | `--brand` | `#1F5E8E` | `#8FC4EB` | Links, focus indicators, primary actions |
 | `--brand-strong` | `#16466B` | `#B5DCF7` | Link and primary action hover |
-| `--on-brand` | `#FFFFFF` | `#1C1D1F` | Text on primary actions |
+| `--on-brand` | `#FFFFFF` | `#000000` | Text on primary actions |
 | `--success` | `#326446` | `#9BC6A7` | Positive status, with a text label |
 | `--danger` | `#A33232` | `#F0AAAA` | Errors, with a text explanation |
 
+True black is the dominant dark-mode canvas. Reserve charcoal for raised surfaces
+and quiet emphasis so the background stays black throughout the site.
 Use text, muted, and brand on the three neutral surfaces. Use on-brand on brand
 and brand-strong fills. The subtle line colour is decorative; use control-border
 where a boundary identifies a control. Keep code blocks charcoal in both themes.
