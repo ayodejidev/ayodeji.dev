@@ -49,6 +49,9 @@ const events = defineCollection({
     title: z.string().trim().min(1),
     description: z.string().trim().min(1),
     date: z.coerce.date(),
+    timeZone: z.string().refine((timeZone) => {
+      try { new Intl.DateTimeFormat('en', { timeZone }); return true; } catch { return false; }
+    }, 'Use a valid time zone').optional(),
     location: z.string().trim().min(1),
     event: z.string().trim().min(1),
     tags,

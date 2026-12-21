@@ -57,7 +57,7 @@ const personJsonLd = {
     {events.length > 0 && <section class="home-section shell" aria-labelledby="talks-title">
       <div class="home-section-heading"><h2 id="talks-title">Talks</h2><a href="/speaking">All talks</a></div>
       <ul class="home-index">{events.map((event) => <li class="home-index-row" data-event-card data-event-date={event.data.date.toISOString()}>
-        <time class="meta" datetime={event.data.date.toISOString()}>{formatDate(event.data.date)}</time>
+        <time class="meta" datetime={event.data.date.toISOString()}>{formatDate(event.data.date, event.data.timeZone)}</time>
         <article><span class:list={['talk-status', eventTiming(event.data.date, now)]} data-event-status>{eventTiming(event.data.date, now) === 'upcoming' ? 'Upcoming' : 'Past talk'}</span><h3><a href={`/speaking/${slugFor(event)}`}>{event.data.title}</a></h3><p>{event.data.event} · {event.data.location}</p>
           <div class="home-talk-links"><a href={`/speaking/${slugFor(event)}`}>Talk details</a><TalkResourceLinks data={event.data} />{event.data.eventUrl && <Link href={event.data.eventUrl}>Event</Link>}</div>
         </article><span class="meta home-row-type">Talk</span>

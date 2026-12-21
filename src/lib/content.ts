@@ -13,6 +13,7 @@ export interface ContentRecord {
   tags: string[];
   related: string[];
   date?: string;
+  timeZone?: string;
   featured?: boolean;
   writingKind?: 'article' | 'guide';
 }
@@ -89,7 +90,7 @@ export async function getContentRecords(): Promise<ContentRecord[]> {
   const [blog, events, featured, projects] = await Promise.all([getBlogPosts(), getEvents(), getFeatured(), getProjects()]);
   return [
     ...blog.map((entry): ContentRecord => ({ type: 'article', writingKind: entry.data.kind, id: slugFor(entry), title: entry.data.title, description: entry.data.description, featured: entry.data.featured, excerpt: excerpt(entry.body), url: `/blog/${slugFor(entry)}`, tags: entry.data.tags, related: entry.data.related, date: entry.data.publishedAt.toISOString() })),
-    ...events.map((entry): ContentRecord => ({ type: 'event', id: slugFor(entry), title: entry.data.title, description: entry.data.description, featured: entry.data.featured, excerpt: excerpt(entry.body), url: `/speaking/${slugFor(entry)}`, tags: entry.data.tags, related: entry.data.related, date: entry.data.date.toISOString() })),
+    ...events.map((entry): ContentRecord => ({ type: 'event', id: slugFor(entry), title: entry.data.title, description: entry.data.description, featured: entry.data.featured, excerpt: excerpt(entry.body), url: `/speaking/${slugFor(entry)}`, tags: entry.data.tags, related: entry.data.related, date: entry.data.date.toISOString(), ...(entry.data.timeZone ? { timeZone: entry.data.timeZone } : {}) })),
     ...featured.map((entry): ContentRecord => ({ type: 'featured', id: slugFor(entry), title: entry.data.title, description: entry.data.description, featured: entry.data.featured, excerpt: excerpt(entry.body), url: entry.data.url, tags: entry.data.tags, related: entry.data.related, date: entry.data.date.toISOString() })),
     ...projects.map((entry): ContentRecord => ({ type: 'project', id: slugFor(entry), title: entry.data.title, description: entry.data.description, featured: entry.data.featured, excerpt: excerpt(entry.body), url: entry.data.link, tags: entry.data.tags, related: entry.data.related })),
   ].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '') || a.type.localeCompare(b.type) || a.id.localeCompare(b.id));
