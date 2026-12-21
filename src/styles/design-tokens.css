@@ -56,9 +56,9 @@
 
 :root[data-design='field-notes'][data-theme='dark'] {
   color-scheme: dark;
-  --bg: #1c1d1f;
-  --surface: #242528;
-  --surface-soft: #2c2d30;
+  --bg: #000000;
+  --surface: #111111;
+  --surface-soft: #1c1c1c;
   --text: #f1efe9;
   --muted: #b0b1aa;
   --line: #42443f;
@@ -66,7 +66,7 @@
   --brand: #8fc4eb;
   --brand-strong: #b5dcf7;
   --accent: #8fc4eb;
-  --on-brand: #1c1d1f;
+  --on-brand: #000000;
   --success: #9bc6a7;
   --danger: #f0aaaa;
   --shadow: 0 12px 32px rgb(0 0 0 / 24%);
